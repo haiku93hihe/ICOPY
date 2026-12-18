@@ -1,0 +1,29 @@
+name: Build ICOPY Windows
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build
+        run: cargo build --locked --release
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: ICOPY-Windows-x64
+          path: target/release/icopy.exe
+          if-no-files-found: error
+          retention-days: 7
